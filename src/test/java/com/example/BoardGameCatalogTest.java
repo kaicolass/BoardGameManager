@@ -3,6 +3,9 @@ package com.example;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.Optional;
+import com.example.BoardGame;
+import com.example.BoardGameCatalog;
 
 public class BoardGameCatalogTest {
 
