@@ -2,32 +2,32 @@ name: Pipeline de CI para Catálogo de Jogos
 
 on:
   push:
-    [cite_start]branches: [ "main" ] [cite: 146]
+    branches: [ "main" ]
   pull_request:
-    [cite_start]branches: [ "main" ] [cite: 148]
+    branches: [ "main" ]
 
 jobs:
   build-job:
     name: 1. Compilar Código
-    [cite_start]runs-on: ubuntu-latest [cite: 152]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout do código
-        [cite_start]uses: actions/checkout@v4 [cite: 157]
+        uses: actions/checkout@v4
 
       - name: Configurar JDK 17
-        [cite_start]uses: actions/setup-java@v4 [cite: 164]
+        uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
-          [cite_start]cache: 'maven' [cite: 172]
+          cache: 'maven'
 
       - name: Compilar com Maven
-        [cite_start]run: mvn -B compile [cite: 178]
+        run: mvn -B compile
 
   test-job:
     name: 2. Executar Testes
-    [cite_start]runs-on: ubuntu-latest [cite: 38]
-    [cite_start]needs: build-job 
+    runs-on: ubuntu-latest
+    needs: build-job
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -40,13 +40,12 @@ jobs:
           cache: 'maven'
 
       - name: Testar com Maven
-        [cite_start]run: mvn -B test [cite: 54]
+        run: mvn -B test
 
- 
   package-job:
     name: 3. Gerar Artefato (JAR)
     runs-on: ubuntu-latest
-    [cite_start]needs: test-job
+    needs: test-job
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
@@ -64,5 +63,5 @@ jobs:
       - name: Upload do Artefato JAR
         uses: actions/upload-artifact@v4
         with:
-          [cite_start]name: boardgame-manager-jar 
-          [cite_start]path: target/boardgame-manager-1.0-SNAPSHOT.jar
+          name: boardgame-manager-jar
+          path: target/boardgame-manager-1.0-SNAPSHOT.jar
